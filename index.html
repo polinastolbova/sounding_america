@@ -617,6 +617,43 @@ input[type=range]{
   color:var(--accent);
   margin-bottom:12px;
 }
+
+  .project-note {
+    margin-top: 42px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(239, 236, 230, 0.15);
+}
+
+.project-note-label {
+    color: #e4a18a;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+
+.project-note h3 {
+    color: #EFECE6;
+    font-size: 17px;
+    font-weight: 400;
+    margin-bottom: 14px;
+}
+
+.project-note p {
+    color: #A3ABA6;
+    font-size: 11px;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+.project-note-tech {
+    color: #e4a18a;
+    font-size: 9px;
+    line-height: 1.8;
+    letter-spacing: 0.04em;
+    margin-top: 18px;
+}
+  
 </style>
 </head>
 
@@ -669,6 +706,47 @@ input[type=range]{
     No narration. No illustrations of the past.<br>
     Only evolving sound, space, and the listener.
   </div>
+  <div class="aside-note">
+    No narration. No illustrations of the past.<br>
+    Only evolving sound, space, and the listener.
+</div>
+
+<div class="project-note">
+    <div class="project-note-label">ABOUT THE PROJECT</div>
+
+    <h3>Sounding America</h3>
+
+    <p>
+        Sounding America is an interactive web-based listening
+        exhibition exploring American literary history through
+        generative sound environments.
+    </p>
+
+    <p>
+        The project combines sound art, computational composition,
+        and digital exhibition design. Its sonic environments are
+        created with Csound and executed directly in the browser
+        using WebAssembly through the @csound/browser library.
+    </p>
+
+    <p>
+        The website is built with HTML, CSS, and JavaScript,
+        using Vite as its development and build tool.
+    </p>
+
+    <p>
+        Rather than presenting literature through conventional
+        textual or visual interpretation, the project translates
+        historical periods, literary movements, and cultural
+        transformations into evolving sonic structures.
+    </p>
+
+    <div class="project-note-tech">
+        Csound · JavaScript · HTML · CSS · WebAssembly ·
+        Web Audio · Vite · GitHub Pages
+    </div>
+</div>
+
 </aside>
 
 <section class="content">
