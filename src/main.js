@@ -179,7 +179,6 @@ function setStatus(text, active = false) {
 async function select(i) {
   const resume = playing;
   index = (i + data.length) % data.length;
-
   let d = data[index];
 
   document.querySelectorAll('.chapter').forEach((b, j) => {
@@ -197,16 +196,14 @@ async function select(i) {
   $('#desc').textContent = d[2];
   $('#long').innerHTML = d[3];
 
-  // Individual listening instructions for each sound space.
+  // Update the individual listening instruction.
   const attentionText = $('#attentionText');
   if (attentionText) {
     attentionText.innerHTML = d[6];
   }
 
   $('#sectionTitle').textContent = d[0];
-  $('#counter').textContent =
-    String(index).padStart(2, '0') + ' / 14';
-
+  $('#counter').textContent = String(index).padStart(2, '0') + ' / 14';
   $('#now').textContent = d[0];
   $('#engineTitle').textContent = d[0];
   $('#engineFile').textContent = fileForIndex(index);
@@ -226,7 +223,6 @@ async function stop() {
   }
 
   playing = false;
-
   $('#play').textContent = '▶';
   $('#play').setAttribute('aria-label', 'Play sound');
 
@@ -259,19 +255,14 @@ async function playSelected() {
     const file = fileForIndex(index);
     const key = Object.keys(csdFiles).find(k => k.endsWith('/' + file));
 
-    if (!key) {
-      throw new Error('File not found: ' + file);
-    }
+    if (!key) throw new Error('File not found: ' + file);
 
     setStatus('Loading original Csound composition…', true);
     $('#engineFile').textContent = file;
 
-    if (!csound) {
-      csound = await Csound();
-    }
+    if (!csound) csound = await Csound();
 
     const code = csdFiles[key];
-
     const compileResult = await csound.compileCSD(code, 1);
 
     if (typeof compileResult === 'number' && compileResult < 0) {
@@ -285,15 +276,11 @@ async function playSelected() {
       Number($('#volume').value)
     );
 
-    console.log(
-      'Volume sent to Csound:',
-      Number($('#volume').value)
-    );
+    console.log('Volume sent to Csound:', Number($('#volume').value));
 
     await csound.start();
 
     playing = true;
-
     $('#play').textContent = 'Ⅱ';
     $('#play').setAttribute('aria-label', 'Stop sound');
     $('#heroPlay').innerHTML = 'Ⅱ &nbsp; Stop listening';
@@ -302,14 +289,8 @@ async function playSelected() {
 
   } catch (e) {
     console.error(e);
-
-    setStatus(
-      'Could not start Csound. ' + (e?.message || e),
-      false
-    );
-
-    $('#engineFile').textContent =
-      'Check the browser console for details';
+    setStatus('Could not start Csound. ' + (e?.message || e), false);
+    $('#engineFile').textContent = 'Check the browser console for details';
 
   } finally {
     loading = false;
@@ -330,9 +311,7 @@ $('#volume').disabled = false;
 $('#volume').oninput = async () => {
   if (csound && playing) {
     const value = Number($('#volume').value);
-
     await csound.setControlChannel('volume', value);
-
     console.log('Volume changed to:', value);
   }
 };
@@ -369,7 +348,6 @@ function resize() {
   cv.height = h * d;
 
   cx.setTransform(d, 0, 0, d, 0, 0);
-
   paint();
 }
 
@@ -427,4 +405,5 @@ addEventListener("resize", resize);
 
 resize();
 animate();
+select(0);
 select(0);
